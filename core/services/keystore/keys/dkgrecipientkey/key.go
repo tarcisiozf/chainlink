@@ -4,13 +4,14 @@ import (
 	cryptorand "crypto/rand"
 	"encoding/hex"
 
+	"github.com/smartcontractkit/chainlink/v2/core/services/keystore/key"
 	"github.com/smartcontractkit/smdkg/dkgocr/dkgocrtypes"
 	"github.com/smartcontractkit/smdkg/p256keyring"
 
 	"github.com/smartcontractkit/chainlink/v2/core/services/keystore/internal"
 )
 
-var _ internal.Key = &Key{}
+var _ key.Key = &Key{}
 var _ dkgocrtypes.P256Keyring = &Key{}
 
 type Key struct {
@@ -56,6 +57,6 @@ func KeyFor(raw internal.Raw) Key {
 	return Key{raw: raw, keyRing: keyRing}
 }
 
-func (k Key) Raw() internal.Raw {
+func (k Key) Raw() key.Raw {
 	return k.raw
 }

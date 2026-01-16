@@ -8,6 +8,7 @@ import (
 	"math/big"
 
 	"github.com/ethereum/go-ethereum/crypto"
+	"github.com/smartcontractkit/chainlink/v2/core/services/keystore/key"
 
 	"github.com/smartcontractkit/chainlink/v2/core/services/keystore/internal"
 )
@@ -66,7 +67,7 @@ func (key Key) ID() string {
 	return key.Base58Address()
 }
 
-func (key Key) Raw() internal.Raw { return key.raw }
+func (key Key) Raw() key.Raw { return key.raw }
 
 // Sign is used to sign a message
 func (key Key) Sign(msg []byte) ([]byte, error) { return key.signFn(msg) }

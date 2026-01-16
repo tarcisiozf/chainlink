@@ -12,6 +12,7 @@ import (
 
 	"github.com/ethereum/go-ethereum/crypto/secp256k1"
 	"github.com/pkg/errors"
+	"github.com/smartcontractkit/chainlink/v2/core/services/keystore/key"
 	"golang.org/x/crypto/curve25519"
 
 	ocrtypes "github.com/smartcontractkit/libocr/offchainreporting/types"
@@ -94,7 +95,7 @@ func (key KeyV2) ID() string {
 	return hex.EncodeToString(sha[:])
 }
 
-func (key KeyV2) Raw() internal.Raw { return key.raw }
+func (key KeyV2) Raw() key.Raw { return key.raw }
 
 func (key *KeyV2) initRaw() error {
 	marshalledPrivK, err := json.Marshal(key)

@@ -7,6 +7,7 @@ import (
 	"errors"
 	"math/big"
 
+	"github.com/smartcontractkit/chainlink/v2/core/services/keystore/key"
 	"golang.org/x/crypto/curve25519"
 	"golang.org/x/crypto/nacl/box"
 
@@ -68,7 +69,7 @@ func (k Key) ID() string {
 	return k.PublicKeyString()
 }
 
-func (k Key) Raw() internal.Raw { return k.raw }
+func (k Key) Raw() key.Raw { return k.raw }
 
 // Encrypt encrypts a message using the public key
 func (k Key) Encrypt(plaintext []byte) ([]byte, error) {

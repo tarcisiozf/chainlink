@@ -9,6 +9,7 @@ import (
 	"io"
 
 	"github.com/pkg/errors"
+	"github.com/smartcontractkit/chainlink/v2/core/services/keystore/key"
 
 	ocrtypes "github.com/smartcontractkit/libocr/offchainreporting2plus/types"
 
@@ -161,7 +162,7 @@ func (kb *keyBundle[K]) Unmarshal(b []byte) (err error) {
 	return nil
 }
 
-func (kb *keyBundle[K]) Raw() internal.Raw {
+func (kb *keyBundle[K]) Raw() key.Raw {
 	b, err := kb.Marshal()
 	if err != nil {
 		panic(err)

@@ -2,6 +2,8 @@
 // only available for use in the keystore sub-tree.
 package internal
 
+import "github.com/smartcontractkit/chainlink/v2/core/services/keystore/key"
+
 // Raw is a wrapper type that holds private key bytes
 // and is designed to prevent accidental logging.
 // The only way to access the internal bytes (without reflection) is to use Bytes,
@@ -22,9 +24,13 @@ func (raw Raw) GoString() string {
 	return raw.String()
 }
 
+func (raw Raw) Bytes() []byte {
+	return raw.bytes[:]
+}
+
 // Bytes is a func for accessing the internal bytes field of Raw.
 // It is not declared as a method, because that would allow access from callers which cannot otherwise access this internal package.
 func Bytes(raw Raw) []byte { return raw.bytes }
 
 // RawBytes is a helper to use Bytes with keys that have a Raw() method.
-func RawBytes(key interface{ Raw() Raw }) []byte { return Bytes(key.Raw()) }
+func RawBytes(k key.Key) []byte { return k.Raw().Bytes() }

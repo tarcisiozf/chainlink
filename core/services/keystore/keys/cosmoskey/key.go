@@ -10,6 +10,7 @@ import (
 	"github.com/cosmos/cosmos-sdk/crypto/hd"
 	"github.com/cosmos/cosmos-sdk/crypto/keyring"
 	"github.com/ethereum/go-ethereum/crypto"
+	"github.com/smartcontractkit/chainlink/v2/core/services/keystore/key"
 
 	cryptotypes "github.com/cosmos/cosmos-sdk/crypto/types"
 
@@ -71,7 +72,7 @@ func (key Key) PublicKeyStr() string {
 	return fmt.Sprintf("%X", key.pubKey.Bytes())
 }
 
-func (key Key) Raw() internal.Raw { return key.raw }
+func (key Key) Raw() key.Raw { return key.raw }
 
 func (key Key) Sign(data []byte) ([]byte, error) {
 	return key.signFn(data)

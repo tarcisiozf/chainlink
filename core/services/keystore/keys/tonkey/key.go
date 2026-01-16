@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"github.com/smartcontractkit/chainlink/v2/core/services/keystore/internal"
+	"github.com/smartcontractkit/chainlink/v2/core/services/keystore/key"
 
 	"github.com/xssnick/tonutils-go/address"
 	"github.com/xssnick/tonutils-go/ton/wallet"
@@ -96,7 +97,7 @@ func (key Key) GetPublic() ed25519.PublicKey {
 }
 
 // Raw returns the private key seed
-func (key Key) Raw() internal.Raw {
+func (key Key) Raw() key.Raw {
 	return key.raw
 }
 

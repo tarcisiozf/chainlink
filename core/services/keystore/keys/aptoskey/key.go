@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"io"
 
+	"github.com/smartcontractkit/chainlink/v2/core/services/keystore/key"
 	"golang.org/x/crypto/sha3"
 
 	"github.com/smartcontractkit/chainlink/v2/core/services/keystore/internal"
@@ -79,7 +80,7 @@ func (key Key) PublicKeyStr() string {
 }
 
 // Raw returns the seed from private key
-func (key Key) Raw() internal.Raw { return key.raw }
+func (key Key) Raw() key.Raw { return key.raw }
 
 // Sign is used to sign a message
 func (key Key) Sign(msg []byte) ([]byte, error) {

@@ -8,6 +8,7 @@ import (
 
 	"github.com/gagliardetto/solana-go"
 	"github.com/mr-tron/base58"
+	"github.com/smartcontractkit/chainlink/v2/core/services/keystore/key"
 
 	"github.com/smartcontractkit/chainlink/v2/core/services/keystore/internal"
 )
@@ -70,7 +71,7 @@ func (key Key) PublicKeyStr() string {
 }
 
 // Raw from private key
-func (key Key) Raw() internal.Raw { return key.raw }
+func (key Key) Raw() key.Raw { return key.raw }
 
 // Sign is used to sign a message
 func (key Key) Sign(msg []byte) ([]byte, error) {

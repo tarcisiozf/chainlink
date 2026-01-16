@@ -9,6 +9,7 @@ import (
 	"io"
 	"math/big"
 
+	"github.com/smartcontractkit/chainlink/v2/core/services/keystore/key"
 	"github.com/smartcontractkit/wsrpc/credentials"
 
 	"github.com/smartcontractkit/chainlink/v2/core/services/keystore/internal"
@@ -72,7 +73,7 @@ func (k KeyV2) PublicKeyString() string {
 	return hex.EncodeToString(k.PublicKey)
 }
 
-func (k KeyV2) Raw() internal.Raw {
+func (k KeyV2) Raw() key.Raw {
 	return k.raw
 }
 

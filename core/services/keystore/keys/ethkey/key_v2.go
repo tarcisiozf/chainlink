@@ -11,6 +11,7 @@ import (
 	"github.com/ethereum/go-ethereum/common"
 	gethtypes "github.com/ethereum/go-ethereum/core/types"
 	"github.com/ethereum/go-ethereum/crypto"
+	"github.com/smartcontractkit/chainlink/v2/core/services/keystore/key"
 
 	"github.com/smartcontractkit/chainlink-evm/pkg/types"
 
@@ -65,7 +66,7 @@ func (key KeyV2) ID() string {
 	return key.Address.Hex()
 }
 
-func (key KeyV2) Raw() internal.Raw { return key.raw }
+func (key KeyV2) Raw() key.Raw { return key.raw }
 
 func (key KeyV2) Sign(data []byte) ([]byte, error) { return crypto.Sign(data, key.getPK()) }
 

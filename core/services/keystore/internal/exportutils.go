@@ -5,6 +5,7 @@ import (
 	"fmt"
 
 	"github.com/ethereum/go-ethereum/accounts/keystore"
+	"github.com/smartcontractkit/chainlink/v2/core/services/keystore/key"
 
 	"github.com/smartcontractkit/chainlink/v2/core/utils"
 )
@@ -53,12 +54,8 @@ func FromEncryptedJSON[E Encrypted, K any](
 	return key, nil
 }
 
-type Key interface {
-	Raw() Raw
-}
-
 // ToEncryptedJSON returns encrypted JSON [E] representing key [K]
-func ToEncryptedJSON[E Encrypted, K Key](
+func ToEncryptedJSON[E Encrypted, K key.Key](
 	identifier string,
 	key K,
 	password string,
@@ -68,7 +65,7 @@ func ToEncryptedJSON[E Encrypted, K Key](
 ) (export []byte, err error) {
 	// encrypt data using prefixed password
 	cryptoJSON, err := keystore.EncryptDataV3(
-		key.Raw().bytes,
+		key.Raw().Bytes(),
 		[]byte(passwordFunc(password)),
 		scryptParams.N,
 		scryptParams.P,

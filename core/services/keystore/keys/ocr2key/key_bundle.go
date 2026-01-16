@@ -6,6 +6,7 @@ import (
 	"io"
 
 	"github.com/ethereum/go-ethereum/crypto/secp256k1"
+	"github.com/smartcontractkit/chainlink/v2/core/services/keystore/key"
 
 	ocrtypes "github.com/smartcontractkit/libocr/offchainreporting2plus/types"
 
@@ -30,11 +31,12 @@ type KeyBundle interface {
 
 	OCR3SignerVerifier
 
+	key.Key
+
 	ID() string
 	ChainType() chaintype.ChainType
 	Marshal() ([]byte, error)
 	Unmarshal(b []byte) (err error)
-	Raw() internal.Raw
 	OnChainPublicKey() string
 	// Decrypts ciphertext using the encryptionKey from an OCR2 offchainKeyring
 	NaclBoxOpenAnonymous(ciphertext []byte) (plaintext []byte, err error)

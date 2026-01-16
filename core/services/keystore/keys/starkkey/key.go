@@ -8,6 +8,7 @@ import (
 
 	"github.com/NethermindEth/juno/core/felt"
 	"github.com/NethermindEth/starknet.go/curve"
+	"github.com/smartcontractkit/chainlink/v2/core/services/keystore/key"
 
 	adapters "github.com/smartcontractkit/chainlink-common/pkg/loop/adapters/starknet"
 	"github.com/smartcontractkit/chainlink/v2/core/services/keystore/internal"
@@ -70,7 +71,7 @@ func (key Key) StarkKeyStr() string {
 }
 
 // Raw from private key
-func (key Key) Raw() internal.Raw { return key.raw }
+func (key Key) Raw() key.Raw { return key.raw }
 
 func (key Key) Sign(hash []byte) ([]byte, error) {
 	starkHash := new(big.Int).SetBytes(hash)

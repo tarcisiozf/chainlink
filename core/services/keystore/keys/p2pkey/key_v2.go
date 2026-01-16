@@ -10,6 +10,7 @@ import (
 	"io"
 	"math/big"
 
+	"github.com/smartcontractkit/chainlink/v2/core/services/keystore/key"
 	"github.com/smartcontractkit/libocr/ragep2p/types"
 
 	"github.com/smartcontractkit/chainlink/v2/core/services/keystore/internal"
@@ -97,7 +98,7 @@ func (key KeyV2) ID() string {
 	return types.PeerID(key.peerID).String()
 }
 
-func (key KeyV2) Raw() internal.Raw {
+func (key KeyV2) Raw() key.Raw {
 	return key.raw
 }
 

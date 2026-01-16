@@ -7,6 +7,7 @@ import (
 
 	"github.com/ethereum/go-ethereum/common/hexutil"
 	"github.com/pkg/errors"
+	"github.com/smartcontractkit/chainlink/v2/core/services/keystore/key"
 	"go.dedis.ch/kyber/v3"
 
 	"github.com/smartcontractkit/chainlink-evm/pkg/utils"
@@ -52,7 +53,7 @@ func (key KeyV2) ID() string {
 	return hexutil.Encode(key.PublicKey[:])
 }
 
-func (key KeyV2) Raw() internal.Raw {
+func (key KeyV2) Raw() key.Raw {
 	return internal.NewRaw(secp256k1.ToInt(*key.k).Bytes())
 }
 
